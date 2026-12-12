@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationVisualStyles>true</ApplicationVisualStyles>
+    <AssemblyName>OpenSalvage</AssemblyName>
+    <RootNamespace>OpenSalvage</RootNamespace>
+    <Product>OpenSalvage</Product>
+    <Version>1.0.0</Version>
+    <NoWarn>$(NoWarn);CA1416;WFO1000;WFO5001;WFO5002</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\OpenSalvage.Core\OpenSalvage.Core.csproj" />
+  </ItemGroup>
+</Project>

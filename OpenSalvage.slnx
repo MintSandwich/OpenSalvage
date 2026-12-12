@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OpenSalvage.Cli/OpenSalvage.Cli.csproj" />
+    <Project Path="src/OpenSalvage.Core/OpenSalvage.Core.csproj" />
+    <Project Path="src/OpenSalvage/OpenSalvage.csproj" />
+  </Folder>
+</Solution>

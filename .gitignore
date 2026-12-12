@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+artifacts/
+dist/
+.vs/
+*.user
+
+# Test outputs and generated test data (regenerate with the scripts in tests/)
+tests/out/
+tests/data/
+tests/images/*.img
+tests/images/*.vhd
+
+# Recovery files that may contain personal data
+*.ossession
+*.osptbak
+*.osptbak.txt
+crash.log
