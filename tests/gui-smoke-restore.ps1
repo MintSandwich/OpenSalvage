@@ -133,6 +133,14 @@ try {
     }
     if (-not $undoItem) { Bad 'menu item "Undo a partition-table restore" not found'; throw 'stop' }
     if (-not $undoItem.Current.IsEnabled) { Bad 'Undo menu item is disabled'; throw 'stop' }
+    # The drop-down may not be laid out yet: an empty rectangle (Infinity/NaN) means "not on screen yet", so wait for it.
+    $rc = $undoItem.Current.BoundingRectangle
+    for ($try = 0; ($rc.IsEmpty -or [double]::IsNaN($rc.X) -or $rc.Width -le 0) -and $try -lt 25; $try++) {
+        Start-Sleep -Milliseconds 200
+        try { $tools.GetCurrentPattern([Windows.Automation.ExpandCollapsePattern]::Pattern).Expand() } catch { }
+        $rc = $undoItem.Current.BoundingRectangle
+    }
+    if ($rc.IsEmpty -or [double]::IsNaN($rc.X) -or $rc.Width -le 0) { Bad 'Undo menu item never appeared on screen (Tools menu did not open)'; throw 'stop' }
     # InvokePattern would block every further UI Automation call to the app while the modal file dialog is open, so the item
     # is clicked with window messages (mouse move, button down, button up) posted to the drop-down window that owns it.
     $walker = [Windows.Automation.TreeWalker]::RawViewWalker
@@ -140,6 +148,7 @@ try {
     while ($anc -and $hw -eq [IntPtr]::Zero) { $hw = [IntPtr]$anc.Current.NativeWindowHandle; if ($hw -eq [IntPtr]::Zero) { $anc = $walker.GetParent($anc) } }
     if ($hw -eq [IntPtr]::Zero) { Bad 'no window handle for the Tools drop-down'; throw 'stop' }
     $rc = $undoItem.Current.BoundingRectangle
+    if ($rc.IsEmpty -or [double]::IsNaN($rc.X)) { Bad 'Undo menu item lost its position on screen'; throw 'stop' }
     $pt = New-Object System.Drawing.Point([int]($rc.X + $rc.Width / 2), [int]($rc.Y + $rc.Height / 2))
     [void][Native.Win]::ScreenToClient($hw, [ref]$pt)
     $lp = [IntPtr](($pt.Y -shl 16) -bor ($pt.X -band 0xFFFF))
